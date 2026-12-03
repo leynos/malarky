@@ -1,4 +1,4 @@
-.PHONY: help all clean test build release coverage lint fmt check-fmt markdownlint nixie audit rust-audit test-workflow-contracts
+.PHONY: help all clean test prepare-nested-builds build release coverage lint fmt check-fmt markdownlint nixie audit rust-audit test-workflow-contracts
 
 SHELL := bash
 
@@ -71,13 +71,15 @@ all: check-fmt lint test test-workflow-contracts ## Perform a comprehensive chec
 clean: ## Remove build artifacts
 	$(CARGO) clean
 
-test: ## Run tests with warnings treated as errors
+prepare-nested-builds: ## Pay for trybuild's nested builds before the timed run
 	$(CARGO) fetch --locked
 	# Pay for the nested builds before the timed run: build the test binaries under
 	# the run's own flags, then run the trybuild binary once, because a plain
 	# `--no-run` leaves trybuild's own build tree (<target>/tests/trybuild) empty.
 	RUSTFLAGS="$${RUSTFLAGS:+$$RUSTFLAGS }$(RUST_FLAGS) $(STANDARD_RUSTFLAGS)" $(CARGO) test --no-run --all-targets $(WARM_FLAGS) $(BUILD_JOBS)
 	RUSTFLAGS="$${RUSTFLAGS:+$$RUSTFLAGS }$(RUST_FLAGS) $(STANDARD_RUSTFLAGS)" $(CARGO) test --test domain_design_ui $(WARM_FLAGS) $(BUILD_JOBS)
+
+test: prepare-nested-builds ## Run tests with warnings treated as errors
 	RUSTFLAGS="$${RUSTFLAGS:+$$RUSTFLAGS }$(RUST_FLAGS) $(STANDARD_RUSTFLAGS)" $(CARGO) $(TEST_CMD) $(TEST_FLAGS) $(BUILD_JOBS)
 	RUSTFLAGS="$${RUSTFLAGS:+$$RUSTFLAGS }$(RUST_FLAGS) $(STANDARD_RUSTFLAGS)" $(CARGO) test --doc --workspace --all-features
 
