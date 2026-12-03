@@ -2,6 +2,7 @@
 name = "malarky"
 version = "0.1.0"
 edition = "2024"
+publish = false
 description = "A tool for adding CriticMark comments to a Markdown document"
 license = "ISC"
 repository = "https://github.com/leynos/malarky"
