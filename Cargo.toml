@@ -6,7 +6,6 @@ publish = false
 description = "A tool for adding CriticMark comments to a Markdown document"
 license = "ISC"
 repository = "https://github.com/leynos/malarky"
-homepage = "https://github.com/leynos/malarky"
 readme = "README.md"
 keywords = ["markup", "critic-mark", "markdown", "line-editing"]
 categories = []
