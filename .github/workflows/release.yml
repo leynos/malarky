@@ -108,7 +108,7 @@ jobs:
       - uses: actions/download-artifact@484a0b528fb4d7bd804637ccb632e47a0e638317
         with:
           path: artifacts
-      - uses: softprops/action-gh-release@132dbbba49e22bd4837f09b46d32a8edaf6baa58
+      - uses: softprops/action-gh-release@6078ae6d65ada3719307dac387f99d2e809e103d
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
